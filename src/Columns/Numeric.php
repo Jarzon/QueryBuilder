@@ -15,6 +15,13 @@ class Numeric extends ColumnBase
         return $this;
     }
 
+    public function multiply(string|int|float $value): Numeric
+    {
+        $this->output = new Raw("{$this->getOutput()} * $value");
+
+        return $this;
+    }
+
     public function plus(string|int|float $value): Numeric
     {
         $this->output = new Raw("{$this->getOutput()} + $value");
