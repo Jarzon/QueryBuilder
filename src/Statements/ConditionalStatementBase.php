@@ -115,6 +115,15 @@ abstract class ConditionalStatementBase extends StatementBase
         return $this;
     }
 
+    public function lastInsertID(ColumnBase $column): static
+    {
+        $this->chaining();
+
+        $this->addCondition("LAST_INSERT_ID({$column->getColumnOutput()})");
+
+        return $this;
+    }
+
     protected function chaining(string $cond = 'AND'): void
     {
         $conditionsCount = count($this->conditions);

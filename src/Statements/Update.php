@@ -120,4 +120,9 @@ class Update extends ConditionalStatementBase
 
         return $this->lastStatement->rowCount();
     }
+
+    public function getLastUpdatedId(): int
+    {
+        return (int)$this->pdo->lastInsertId();
+    }
 }
