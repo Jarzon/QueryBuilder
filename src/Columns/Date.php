@@ -88,4 +88,11 @@ class Date extends ColumnBase
 
         return $this;
     }
+
+    public function devide(string|int|float|Raw $value): Date
+    {
+        $this->output = new Raw("{$this->getOutput()} DIV $value");
+
+        return $this;
+    }
 }
