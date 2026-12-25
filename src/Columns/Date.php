@@ -71,15 +71,17 @@ class Date extends ColumnBase
         return $this;
     }
 
-    public function dateDiff(string|Date $column): Date
+    public function dateDiff(string|Date $column): Numeric
     {
         if($column instanceof Date) {
             $column = $column->getOutput();
         }
 
-        $this->output = new Raw("DATEDIFF({$this->getOutput()}, $column)");
+        $numeric = new Numeric($this->name, $this->tableAlias);
 
-        return $this;
+        $numeric->output = new Raw("DATEDIFF({$this->getOutput()}, $column)");
+
+        return $numeric;
     }
 
     public function avg(): Date
