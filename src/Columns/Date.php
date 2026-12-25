@@ -84,17 +84,12 @@ class Date extends ColumnBase
         return $numeric;
     }
 
-    public function avg(): Date
+    public function dateDiffFromToday(): Numeric
     {
-        $this->output = new Raw("AVG({$this->getOutput()})");
+        $numeric = new Numeric($this->name, $this->tableAlias);
 
-        return $this;
-    }
+        $numeric->output = new Raw("DATEDIFF(NOW(), {$this->getOutput()})");
 
-    public function devide(string|int|float|Raw $value): Date
-    {
-        $this->output = new Raw("{$this->getOutput()} DIV $value");
-
-        return $this;
+        return $numeric;
     }
 }
