@@ -25,7 +25,9 @@ abstract class ConditionalStatementBase extends StatementBase
             return $this;
         }
         elseif ($column instanceof Raw) {
-            $column = $column->value;
+            $value = $this->param($value, 'raw', $isRaw);
+
+            $this->addCondition(new Condition($column, $operator, $value));
 
             return $this;
         }
