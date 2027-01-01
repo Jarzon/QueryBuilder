@@ -210,7 +210,7 @@ class ColumnBase implements ColumnInterface
         return $this;
     }
 
-    public function groupConcat(string $separator = ',', bool $distinc = true): static
+    public function groupConcat(string $separator = ',', bool $distinc = false): static
     {
         $this->output = new Raw("GROUP_CONCAT(" . ($distinc? 'DISTINCT ' : '') . "{$this->getOutput()} SEPARATOR \"$separator\")");
 
