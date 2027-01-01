@@ -59,11 +59,7 @@ class Update extends ConditionalStatementBase
 
     public function columns(array $columns): Update
     {
-        if(!is_array($columns)) {
-            $columns = [$columns];
-        }
-
-        $this->columns = [];
+        // Adds to whatever set()/setRaw() already stored, like those do.
         $this->addColumn($columns);
 
         return $this;
